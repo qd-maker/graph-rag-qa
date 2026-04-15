@@ -11,6 +11,10 @@ class Settings(BaseSettings):
     app_port: int = Field(default=8000)
     log_level: str = Field(default="INFO")
 
+    openai_api_base: str = Field(default="https://api.openai.com/v1")
+    openai_api_key: str = Field(default="")
+    reasoning_model: str = Field(default="gpt-4o-mini")
+
     wikidata_endpoint: str = Field(default="https://query.wikidata.org/sparql")
     wikidata_language: str = Field(default="en")
     wikidata_timeout_seconds: int = Field(default=20)
