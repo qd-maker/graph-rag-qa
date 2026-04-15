@@ -17,6 +17,10 @@ class Settings(BaseSettings):
     wikidata_retry_count: int = Field(default=3)
     wikidata_retry_backoff_seconds: float = Field(default=1.5)
     wikidata_user_agent: str = Field(default="graph-rag-qa/0.1.0 (https://github.com/example/graph-rag-qa)")
+    openai_api_base: str | None = Field(default=None, validation_alias="OPENAI_API_BASE")
+    openai_api_key: str | None = Field(default=None, validation_alias="OPENAI_API_KEY")
+    openai_model: str = Field(default="gpt-4o-mini", validation_alias="OPENAI_MODEL")
+    openai_timeout_seconds: float = Field(default=30.0)
 
     model_config = SettingsConfigDict(
         env_file=".env",
